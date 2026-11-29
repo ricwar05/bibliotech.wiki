@@ -1,5 +1,3 @@
-# Diagrama de secuencia
-
 El diagrama muestra, **de principio a fin**, cómo colaboran los objetos del sistema cuando un usuario **inicia sesión y registra un préstamo**. Está en inglés, con los nombres exactos de las clases y métodos del código. Los textos entre comillas (en rojo) son los mensajes que ve el usuario, tal como aparecen en la aplicación.
 
 ![Sequence diagram](https://raw.githubusercontent.com/ricwar05/bibliotech/develop/docs/diagrams/sequence-diagram.png)
