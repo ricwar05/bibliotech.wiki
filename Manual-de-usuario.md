@@ -1,3 +1,86 @@
+# Diagramas de flujo
+
+Estos diagramas muestran, paso a paso, qué hace la aplicación en cada proceso y **todos los caminos de error**: datos inválidos, usuario o contraseña incorrectos y caída de la conexión a internet. Los textos entre comillas son los mensajes exactos que muestra la aplicación.
+
+**Figuras:** óvalo = inicio o fin · rectángulo = acción · rombo = pregunta (Sí / No) · paralelogramo = mensaje en pantalla (los errores en rojo).
+
+## 1. Iniciar sesión
+
+Revisa la conexión al abrir la aplicación, los campos vacíos, si el usuario existe, si está activo y si la contraseña coincide. Según el rol, muestra el menú con o sin el botón Reportes.
+
+![Flujo de inicio de sesión](https://raw.githubusercontent.com/ricwar05/bibliotech/develop/docs/diagrams/flow-login.png)
+
+## 2. Guardar o eliminar un libro
+
+Valida el ISBN, el título, el autor, el año y los ejemplares; no permite ISBN repetidos ni eliminar un libro que tiene ejemplares prestados.
+
+![Flujo de libros](https://raw.githubusercontent.com/ricwar05/bibliotech/develop/docs/diagrams/flow-books.png)
+
+## 3. Guardar o eliminar un socio
+
+Valida el documento, el nombre, el correo y el teléfono; no permite documentos repetidos ni eliminar un socio con préstamos activos.
+
+![Flujo de socios](https://raw.githubusercontent.com/ricwar05/bibliotech/develop/docs/diagrams/flow-members.png)
+
+## 4. Registrar un préstamo
+
+Revisa que se haya elegido un libro y un socio, que el socio no tenga préstamos vencidos y que haya ejemplares disponibles. El préstamo vence a los 14 días.
+
+![Flujo de préstamo](https://raw.githubusercontent.com/ricwar05/bibliotech/develop/docs/diagrams/flow-loan.png)
+
+## 5. Devolver un libro
+
+Calcula si hay atraso y la multa: B/. 0.50 por día, con un máximo de B/. 10.00.
+
+![Flujo de devolución](https://raw.githubusercontent.com/ricwar05/bibliotech/develop/docs/diagrams/flow-return.png)
+
+## 6. Reportes (solo administrador)
+
+Genera el reporte elegido y lo exporta a CSV; incluye los casos de reporte sin datos, exportar sin generar, exportación cancelada y error al guardar el archivo.
+
+![Flujo de reportes](https://raw.githubusercontent.com/ricwar05/bibliotech/develop/docs/diagrams/flow-reports.png)
+
+## 7. Se cae internet dentro de una pantalla
+
+La aplicación no se cierra: muestra un mensaje, y al volver a abrir la pantalla se reconecta sola si la conexión regresó.
+
+![Flujo de conexión](https://raw.githubusercontent.com/ricwar05/bibliotech/develop/docs/diagrams/flow-connection.png)
+
+
+# Diagrama de casos de uso
+
+El diagrama muestra **quién usa el sistema** (actores) y **qué puede hacer** cada uno (casos de uso). Está en inglés, con los mismos nombres que usa el proyecto.
+
+![Use case diagram](https://raw.githubusercontent.com/ricwar05/bibliotech/develop/docs/diagrams/_use-case-diagram.png)
+
+## Actores
+
+| Actor | Quién es |
+|---|---|
+| Librarian | El bibliotecario: atiende a los socios, administra libros, socios y préstamos. |
+| Administrator | Hace todo lo del bibliotecario y además genera reportes (por eso hereda de Librarian). |
+| Supabase | Sistema externo: la base de datos en la nube donde se guarda todo. |
+
+## Casos de uso
+
+| Caso de uso | Actor | Qué hace | Qué pasa si falla |
+|---|---|---|---|
+| Log in | Librarian, Administrator | Entra al sistema con usuario y contraseña | "Usuario o contraseña incorrectos." o mensaje de falta de conexión |
+| Log out | Librarian, Administrator | Cierra la sesión y vuelve al inicio | – |
+| Manage books | Librarian | Registra, edita y elimina libros | Mensaje con el dato inválido; no elimina libros prestados |
+| Manage members | Librarian | Registra, edita y elimina socios | Mensaje con el dato inválido; no elimina socios con préstamos activos |
+| Search records | Librarian | Filtra las tablas mientras se escribe | – |
+| Register loan | Librarian | Presta un libro a un socio por 14 días | No presta si el socio tiene un préstamo vencido o no hay ejemplares |
+| Return loan | Librarian | Registra la devolución | Si hay atraso, cobra la multa |
+| Generate report | Administrator | Muestra uno de los 3 reportes | "El reporte no tiene datos por ahora" |
+| Export report to CSV | Administrator | Guarda el reporte en un archivo CSV | "Exportación cancelada" o "No se pudo guardar el archivo..." |
+
+## Relaciones
+
+- **«include»** (siempre ocurre como parte del caso): Register loan incluye *Check member status* y *Check book availability*; Return loan incluye *Calculate fine*.
+- **«extend»** (ocurre solo a veces): *Export report to CSV* extiende *Generate report*; *Show connection error* extiende *Log in* y los casos que usan la base de datos.
+
+
 # Manual de usuario
 
 Este manual explica cómo usar **BiblioTech Panamá**, pantalla por pantalla. Está pensado para las personas que atienden la biblioteca; no hace falta saber de programación.
@@ -13,7 +96,7 @@ El usuario y la contraseña los entrega el administrador del sistema.
 
 ## 2. Iniciar sesión
 
-![Pantalla de inicio de sesión](https://githubusercontent.com)
+![Pantalla de inicio de sesión](https://raw.githubusercontent.com/ricwar05/bibliotech/develop/docs/capturas/manual-login.png)
 
 | Campo / botón | Para qué sirve | Reglas |
 |---|---|---|
@@ -31,11 +114,11 @@ El usuario y la contraseña los entrega el administrador del sistema.
 
 **Si al abrir la aplicación no hay internet**, sale esta pantalla. Cuando vuelva la conexión, presione **Reintentar**.
 
-![Pantalla sin conexión](https://githubusercontent.com)
+![Pantalla sin conexión](https://raw.githubusercontent.com/ricwar05/bibliotech/develop/docs/capturas/manual-sin-conexion.png)
 
 ## 3. Menú principal
 
-![Menú principal](https://githubusercontent.com)
+![Menú principal](https://raw.githubusercontent.com/ricwar05/bibliotech/develop/docs/capturas/manual-menu.png)
 
 | Botón | Qué hace |
 |---|---|
@@ -47,7 +130,7 @@ El usuario y la contraseña los entrega el administrador del sistema.
 
 ## 4. Gestión de Libros
 
-![Pantalla de libros](https://githubusercontent.com)
+![Pantalla de libros](https://raw.githubusercontent.com/ricwar05/bibliotech/develop/docs/capturas/manual-libros.png)
 
 A la izquierda está la **tabla de libros** (ISBN, título, autor, año, total y disponibles). A la derecha, el formulario **Datos del libro**.
 
@@ -71,7 +154,7 @@ A la izquierda está la **tabla de libros** (ISBN, título, autor, año, total y
 
 ## 5. Gestión de Socios
 
-![Pantalla de socios](https://githubusercontent.com)
+![Pantalla de socios](https://raw.githubusercontent.com/ricwar05/bibliotech/develop/docs/capturas/manual-socios.png)
 
 | Campo | Reglas | Ejemplo válido | Ejemplo inválido |
 |---|---|---|---|
@@ -87,7 +170,7 @@ Los botones **Buscar** (por nombre o documento), **Nuevo**, **Guardar**, **Elimi
 
 ## 6. Gestión de Préstamos
 
-![Pantalla de préstamos](https://githubusercontent.com)
+![Pantalla de préstamos](https://raw.githubusercontent.com/ricwar05/bibliotech/develop/docs/capturas/manual-prestamos.png)
 
 La tabla **Préstamos activos** muestra los libros que todavía no se han devuelto (N.º, libro, socio, fecha del préstamo y fecha de vencimiento). El cuadro **Buscar por libro o socio** filtra la tabla mientras se escribe.
 
@@ -109,7 +192,7 @@ La tabla **Préstamos activos** muestra los libros que todavía no se han devuel
 
 ## 7. Reportes (solo administrador)
 
-![Pantalla de reportes](https://githubusercontent.com)
+![Pantalla de reportes](https://raw.githubusercontent.com/ricwar05/bibliotech/develop/docs/capturas/manual-reportes.png)
 
 | Reporte | Qué muestra |
 |---|---|
@@ -146,3 +229,4 @@ La aplicación **no se cierra**. Si una acción falla, sale "Error con la base d
 | Préstamo vencido | Préstamo que pasó su fecha de vencimiento y no se ha devuelto. |
 | Multa | Cobro por devolver tarde: B/. 0.50 por día, máximo B/. 10.00. |
 | CSV | Archivo de tabla que se abre con Excel. |
+
