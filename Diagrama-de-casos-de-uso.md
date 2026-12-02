@@ -2,7 +2,7 @@
 
 El diagrama muestra **quién usa el sistema** (actores) y **qué puede hacer** cada uno (casos de uso). Está en inglés, con los mismos nombres que usa el proyecto.
 
-![Use case diagram](https://raw.githubusercontent.com/ricwar05/bibliotech/develop/docs/diagrams/use-case-diagram.png)
+![Use case diagram](https://raw.githubusercontent.com/ricwar05/bibliotech/develop/docs/diagrams/_use-case-diagram.png)
 
 ## Actores
 
