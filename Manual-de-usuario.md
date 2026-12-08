@@ -129,6 +129,28 @@ La tabla **Préstamos activos** muestra los libros que todavía no se han devuel
 
 La aplicación **no se cierra**. Si una acción falla, sale "Error con la base de datos. Intente de nuevo.". Cuando vuelva la conexión, vaya al **Menú** y abra otra vez la pantalla: el sistema se reconecta solo.
 
+## Reglas de validación (expresiones regulares)
+
+Estas son las reglas exactas que usa el sistema para aceptar o rechazar un dato.
+
+| Campo | Expresión regular | Qué acepta | Ejemplo válido | Ejemplo inválido |
+|---|---|---|---|---|
+| ISBN | `\d{10}\|\d{13}` | Solo números: exactamente 10 o 13 (los guiones se quitan antes de revisar) | 9789962000017 | 97899ABC0001 |
+| Documento | `[A-Z0-9-]{5,20}` | De 5 a 20 caracteres: letras mayúsculas, números o guiones | 8-123-456 | 8-123*45 |
+| Correo | `^[\w.+-]+@[\w-]+(\.[\w-]+)+$` | Texto, una @, un dominio y al menos un punto | ana@correo.com | ana.correo.com |
+| Teléfono | `[0-9+ -]{7,20}` | De 7 a 20 caracteres: números, +, espacios o guiones | 6000-0001 | seis mil |
+
+| Límite | Valor |
+|---|---|
+| Título del libro | máximo 200 caracteres |
+| Autor | máximo 150 caracteres |
+| Nombre del socio | máximo 120 caracteres |
+| Correo | máximo 120 caracteres |
+| Año de publicación | entre 1450 y el año actual |
+| Ejemplares | mínimo 1 |
+| Préstamo | 14 días |
+| Multa | B/. 0.50 por día de atraso, máximo B/. 10.00 |
+
 ## 9. Preguntas frecuentes
 
 - **¿Por qué no aparece un socio al prestar?** Está inactivo. Actívelo en Gestión de Socios.
