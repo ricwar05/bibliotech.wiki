@@ -5,8 +5,10 @@ Esta guía explica cómo instalar, configurar y ejecutar **BiblioTech Panamá** 
 | Herramienta | Versión | Para qué | Cómo comprobarla |
 |---|---|---|---|
 | JDK (Java) | **21** (probado con Eclipse Temurin 21.0.13). **No usar Java 25**: las pruebas no arrancan | Compilar y ejecutar la aplicación | `java -version` y `mvn -v` (debe decir `Java version: 21`) |
-| Apache Maven | **3.9.16** | Descargar librerías, compilar, probar y ejecutar | `mvn -v` || Git | Cualquiera reciente | Descargar el código | `git --version` |
+| Apache Maven | **3.9.16** | Descargar librerías, compilar, probar y ejecutar | `mvn -v` |
+| Git | Cualquiera reciente | Descargar el código | `git --version` |
 | Cuenta de Supabase | — | Base de datos PostgreSQL en la nube | supabase.com |
+
 > Si en la computadora hay más de un Java instalado, la variable de entorno `JAVA_HOME` debe apuntar a la carpeta del JDK 21 (por ejemplo `C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot`). Maven usa el Java de `JAVA_HOME`.
  
 ## 2. Librerías (pom.xml)
