@@ -4,10 +4,10 @@ Esta guía explica cómo instalar, configurar y ejecutar **BiblioTech Panamá** 
  
 | Herramienta | Versión | Para qué | Cómo comprobarla |
 |---|---|---|---|
-| JDK (Java) | 21 | Compilar y ejecutar la aplicación | `java -version` |
-| Apache Maven | 3.9 o superior | Descargar librerías, compilar, probar y ejecutar | `mvn -v` |
-| Git | Cualquiera reciente | Descargar el código | `git --version` |
+| JDK (Java) | **21** (probado con Eclipse Temurin 21.0.13). **No usar Java 25**: las pruebas no arrancan | Compilar y ejecutar la aplicación | `java -version` y `mvn -v` (debe decir `Java version: 21`) |
+| Apache Maven | **3.9.16** | Descargar librerías, compilar, probar y ejecutar | `mvn -v` || Git | Cualquiera reciente | Descargar el código | `git --version` |
 | Cuenta de Supabase | — | Base de datos PostgreSQL en la nube | supabase.com |
+> Si en la computadora hay más de un Java instalado, la variable de entorno `JAVA_HOME` debe apuntar a la carpeta del JDK 21 (por ejemplo `C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot`). Maven usa el Java de `JAVA_HOME`.
  
 ## 2. Librerías (pom.xml)
  
@@ -99,4 +99,5 @@ bibliotech/
 | La multa salía con un día de diferencia | La fecha del servidor está en UTC y no en hora de Panamá | Ya resuelto: las fechas se calculan en Java con `LocalDate.now()`. |
 | Al hacer `git pull` se abre un editor (vim) | Git pide un mensaje para el merge | Usar `git pull --no-edit`. |
 | Una imagen no se ve en la Wiki | Windows escondió la extensión y el archivo quedó como `nombre.png.png` | Activar "Extensiones de nombre de archivo" en el Explorador y revisar el nombre con `git status`. |
+| `TestEngine with ID 'junit-jupiter' failed to discover tests` | Se está usando un Java distinto de 21 (por ejemplo Java 25) | Instalar el JDK 21 y hacer que `JAVA_HOME` apunte a él; revisar con `mvn -v` que diga `Java version: 21`. |
  
